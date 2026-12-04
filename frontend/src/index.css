@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme=light] {
+  --p: 26% 0.02 260;
+  --pc: 98% 0 0;
+  --b1: 100% 0 0;
+  --b2: 97.5% 0.002 260;
+  --b3: 93% 0.004 260;
+  --bc: 26% 0.02 260;
+  --rounded-btn: .5rem;
+  --rounded-box: .75rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.nav-btn {
+  justify-content: flex-start;
+  gap: 0.6rem;
+  font-weight: 500;
+}
+
+.nav-btn.active {
+  background: oklch(var(--b3));
+}
+
+.tbl th {
+  font-weight: 600;
+  color: oklch(var(--bc) / 0.6);
+}
+
+:focus-visible {
+  outline: 2px solid oklch(var(--p));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
